@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1 style="color: white">Anirudh Weather App</h1>
+    <div class="card">
+      <div class="search">
+        <input type="text" placeholder="Enter City Name" spellcheck="false" />
+        <button><img src="images/search.png" alt="search icon" /></button>
+      </div>
+      <div class="error">
+        <p>Invalid Data</p>
+      </div>
+
+      <div class="weather">
+        <img
+          src="images/rain.png"
+          alt="rain weather image"
+          class="weather-icon"
+        />
+        <h1 class="temp">22&deg;c</h1>
+        <h2 class="city">New York</h2>
+        <div class="details">
+          <div class="col">
+            <img src="images/humidity.png" alt="humidity img" />
+            <div>
+              <p class="humidity">50%</p>
+              <p>Humidity</p>
+            </div>
+          </div>
+          <div class="col">
+            <img src="images/wind.png" alt="Wind img" />
+            <div>
+              <p class="wind">15 km/h</p>
+              <p>Wind Speed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var city = "";
+      let btn = document.querySelector(".search button");
+      let inp = document.querySelector(".search input");
+      let weatherIcon = document.querySelector(".weather-icon");
+
+      btn.addEventListener("click", () => {
+        city = inp.value.trim();
+        if (!city) {
+          alert("Please enter a city name");
+          return;
+        }
+        checkWeather();
+      });
+      const apiKey = "8dc20858bf73a85282000f599a347ed3";
+
+      async function checkWeather() {
+        const apiUrl = `https://api.openweathermap.org/data/2.5/weather?units=metric&q=${city}`;
+        let response;
+        try {
+          response = await fetch(apiUrl + `&appid=${apiKey}`);
+          if (!response.ok) {
+            showError("City not found. Please try again.");
+            return;
+          }
+
+          var data;
+          try {
+            data = await response.json();
+          } catch (parseErr) {
+            console.error("Failed to parse JSON:", parseErr);
+            showError("Unexpected response from server.");
+            return;
+          }
+          console.log(data);
+          weatherIcon.src = getWeatherImageFromApi(data.weather);
+          // (optional) update alt for accessibility
+          weatherIcon.alt =
+            data.weather && data.weather[0] && data.weather[0].description
+              ? data.weather[0].description
+              : "weather";
+          document.querySelector(".city").innerHTML = data.name;
+          document.querySelector(".temp").innerHTML =
+            Math.round(data.main.temp) + "&deg;c";
+          document.querySelector(".humidity").innerHTML =
+            data.main.humidity + "%";
+          document.querySelector(".wind").innerHTML = data.wind.speed + " m/s";
+          document.querySelector(".weather").style.display = "block";
+          document.querySelector(".error").style.display = "none";
+        } catch (err) {
+          console.error("Network error:", err);
+          showError(
+            "Unable to connect. Please check your internet connection."
+          );
+          return;
+        }
+      }
+      function showError(msg) {
+        const errBox = document.querySelector(".error");
+        errBox.textContent = msg;
+        errBox.style.display = "block";
+        document.querySelector(".weather").style.display = "none";
+      }
+
+      var weatherToImage = {
+        clouds: "clouds.png",
+        clear: "clear.png",
+        rain: "rain.png",
+        drizzle: "drizzle.png",
+        mist: "mist.png",
+        snow: "snow.png",
+      };
+
+      function getWeatherImageFromApi(weatherArray) {
+        if (!weatherArray || !weatherArray[0]) {
+          return "images/clear.png";
+        }
+        var w = weatherArray[0];
+        var main = (w.main || "").toLowerCase().trim();
+        var desc = (w.description || "").toLowerCase().trim();
+        if (weatherToImage[main]) {
+          return "images/" + weatherToImage[main];
+        }
+        return "images/clear.png";
+      }
+    </script>
+  </body>
+</html>
