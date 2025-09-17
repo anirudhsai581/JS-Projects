@@ -2,7 +2,7 @@
   {
     "title": "Notes App",
     "description": "Simple notes app with localStorage and add/delete functionality.",
-    "url": "./notes-app/",
+    "url": "./06-notes-app/",
     "preview": "./notes-app/index.html",
     "repo": "https://anirudhsai581.github.io/JS-Projects/",
     "tags": ["vanilla-js", "localStorage", "beginner"]
