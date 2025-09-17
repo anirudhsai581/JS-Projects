@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>30 Days — JS Projects</title>
+    <meta
+      name="description"
+      content="Portfolio: small JS projects and experiments. Click a card to open live demo or preview."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <h1>30 Days — JS Projects</h1>
+        <p class="subtitle">
+          Small front-end projects and experiments — live demos powered by
+          GitHub Pages
+        </p>
+
+        <div class="controls">
+          <input
+            id="search"
+            type="search"
+            placeholder="Search projects (title, tag, description)"
+            aria-label="Search projects"
+          />
+          <select id="tagFilter" aria-label="Filter by tag">
+            <option value="">All tags</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h2 class="sr-only">Projects</h2>
+      <div id="projects" class="projects-grid" aria-live="polite"></div>
+
+      <p id="noResults" class="muted" hidden>No projects found.</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <small>&copy; 2025 Anirudh Sai — Built with JavaScript</small>
+      </div>
+    </footer>
+
+    <!-- Preview Modal -->
+    <div
+      id="previewModal"
+      class="modal"
+      aria-hidden="true"
+      role="dialog"
+      aria-label="Project preview"
+    >
+      <div class="modal-content" role="document">
+        <button id="closeModal" class="modal-close" aria-label="Close preview">
+          ✕
+        </button>
+        <div class="modal-body">
+          <iframe
+            id="previewFrame"
+            title="Project preview"
+            sandbox="allow-scripts allow-forms allow-same-origin"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

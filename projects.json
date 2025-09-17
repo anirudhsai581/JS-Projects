@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Notes App",
+    "description": "Simple notes app with localStorage and add/delete functionality.",
+    "url": "./notes-app/",
+    "preview": "./notes-app/index.html",
+    "repo": "https://anirudhsai581.github.io/JS-Projects/",
+    "tags": ["vanilla-js", "localStorage", "beginner"]
+  },
+  {
+    "title": "Todo List",
+    "description": "Todo app with drag-and-drop reorder and keyboard accessibility.",
+    "url": "./todo/",
+    "preview": "./todo/index.html",
+    "repo": "https://anirudhsai581.github.io/JS-Projects/",
+    "tags": ["vanilla-js", "dom", "ui"]
+  }
+]
