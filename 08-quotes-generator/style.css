@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Playfair Display", serif;
+}
+
+body {
+  background-color: #bbc6fa;
+}
+.quote-app {
+  background: #fff;
+  width: 700px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 40px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px 0px rgba(0, 0, 0, 0.15);
+}
+.quote-app h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.quote-app h2::after {
+  content: "";
+  width: 75px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(23, 124, 229);
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.quote-app blockquote {
+  font-size: 26px;
+  min-height: 110px;
+}
+.quote-app blockquote::before,
+.quote-app blockquote::after {
+  content: '"';
+}
+.quote-app span {
+  display: block;
+  margin-top: 10px;
+  /* float: right; */
+  text-align: right;
+  position: relative;
+}
+
+.quote-app div {
+  width: 100%;
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+}
+.quote-app button {
+  background: rgb(23, 124, 229);
+  color: #fff;
+  border-radius: 25px;
+  border: 1px solid rgb(2, 2, 2);
+  width: 150px;
+  height: 50px;
+  margin: 5px;
+  /* text-align: center;
+   padding: 5px;
+  instead of these two ,using flex is better as in second button need to align twitter icon and text  */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+.quote-app button img {
+  width: 20px;
+  border-radius: 5px;
+  margin-right: 10px;
+}
+.quote-app button:nth-child(2) {
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgb(23, 124, 229);
+  color: #fff;
+}
